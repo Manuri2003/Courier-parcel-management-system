@@ -3,8 +3,8 @@
 #include <string.h>
 
 #define Q_CAP  100
-#define RV_CAP 100           /* max receiver records captured on dispatch  */
-#define CR_CAP 100           /* max confirmed receiver records (Menu 6)    */
+#define RV_CAP 100          
+#define CR_CAP 100
 #define ID_LEN  20
 #define NM_LEN  50
 #define DT_LEN  12
@@ -26,7 +26,7 @@ typedef struct Parcel {
     char sender  [NM_LEN];
     char receiver[NM_LEN];
     char date    [DT_LEN];
-    char status  [ST_LEN];   /* Pending | Assigned | Dispatched */
+    char status  [ST_LEN];
     struct Parcel *next;
     struct Parcel *prev;
 } Parcel;
@@ -37,13 +37,11 @@ typedef struct {
     int     count;
 } ParcelList;
 
-/* DS 1: QUEUE -- circular array of parcel IDs */
 typedef struct {
     char arr[Q_CAP][ID_LEN];
     int  front, rear, size;
 } Queue;
 
-/* DS 2: DOUBLY CIRCULAR LINKED LIST -- Driver node */
 typedef struct Driver {
     char id  [ID_LEN];
     char name[NM_LEN];
@@ -53,7 +51,7 @@ typedef struct Driver {
 
 typedef struct {
     Driver *head;
-    Driver *rr;              /* round-robin pointer */
+    Driver *rr;              
     int     count;
 } DriverRing;
 
@@ -74,12 +72,11 @@ typedef struct {
     int         count;
 } AssignList;
 
-/* DS 4a: STACK -- Undo log */
 typedef enum {
     OP_ADD_P, OP_DEL_P, OP_UPD_P,
     OP_ASSIGN, OP_UNASSIGN, OP_DISPATCH,
     OP_ADD_D, OP_DEL_D,
-    OP_URGENT    /* Fix 3: mark-urgent is now undoable */
+    OP_URGENT
 } OpType;
 
 typedef struct {
@@ -121,8 +118,8 @@ typedef struct {
     char date        [DT_LEN];
 } ReceiverRecord;
 
-ReceiverRecord RV[RV_CAP];   /* receiver dispatch log array */
-int            RV_n = 0;     /* number of entries recorded  */
+ReceiverRecord RV[RV_CAP];
+int            RV_n = 0;
 
 
 typedef struct {
